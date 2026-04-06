@@ -10,6 +10,7 @@
 analyzer:
   errors:
     avoid_print: ignore
+    body_might_complete_normally_nullable: ignore
     dead_code: ignore
     depend_on_referenced_packages: ignore
     deprecated_member_use: ignore

@@ -53,7 +53,7 @@ class _LoginPageState extends State<LoginPage>
     setState(() => isLoading = true);
 
     try {
-      await authService.login(emailController.text, passwordController.text);
+      await AuthService.login(emailController.text, passwordController.text);
 
       ScaffoldMessenger.of(
         context,

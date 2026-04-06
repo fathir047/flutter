@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_fathir/models/ruang_model.dart';
 import 'package:flutter_fathir/pages/booking/booking_page.dart';
 
 class RuangDetailPage extends StatelessWidget {
-  final Map<String, dynamic> ruangan;
+  final Ruangan ruangan;
 
   const RuangDetailPage({super.key, required this.ruangan});
 
   @override
   Widget build(BuildContext context) {
-    String imageUrl = ruangan['cover'] ?? "";
+    String imageUrl = ruangan.cover ?? "";
 
     return Scaffold(
       backgroundColor: const Color(0xFFF5F7FB),
@@ -70,7 +71,7 @@ class RuangDetailPage extends StatelessWidget {
                 children: [
                   // Nama
                   Text(
-                    ruangan['nama'] ?? "-",
+                    ruangan.nama,
                     style: const TextStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.bold,
@@ -88,16 +89,12 @@ class RuangDetailPage extends StatelessWidget {
                     ),
                     child: Column(
                       children: [
-                        infoItem(
-                          Icons.people,
-                          "Kapasitas",
-                          ruangan['kapasitas'] ?? "-",
-                        ),
+                        infoItem(Icons.people, "Kapasitas", ruangan.kapasitas),
                         const Divider(),
                         infoItem(
                           Icons.meeting_room,
                           "Fasilitas",
-                          ruangan['fasilitas'] ?? "-",
+                          ruangan.fasilitas,
                         ),
                       ],
                     ),
@@ -108,7 +105,6 @@ class RuangDetailPage extends StatelessWidget {
                   // ================= BUTTON =================
                   Row(
                     children: [
-                      // tombol kembali
                       Expanded(
                         child: OutlinedButton.icon(
                           onPressed: () {
@@ -116,18 +112,11 @@ class RuangDetailPage extends StatelessWidget {
                           },
                           icon: const Icon(Icons.arrow_back),
                           label: const Text("Kembali"),
-                          style: OutlinedButton.styleFrom(
-                            padding: const EdgeInsets.symmetric(vertical: 14),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                          ),
                         ),
                       ),
 
                       const SizedBox(width: 10),
 
-                      // tombol booking (🔥 lebih mencolok)
                       Expanded(
                         child: ElevatedButton.icon(
                           onPressed: () {
@@ -135,7 +124,7 @@ class RuangDetailPage extends StatelessWidget {
                               context,
                               MaterialPageRoute(
                                 builder: (_) => BookingPage(
-                                  ruangId: ruangan['id'], // 🔥 kirim id ruangan
+                                  ruangId: ruangan.id, // ✅ FIX
                                 ),
                               ),
                             );
@@ -143,20 +132,13 @@ class RuangDetailPage extends StatelessWidget {
                           icon: const Icon(Icons.event_available),
                           label: const Text("Booking"),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(
-                              0xFF0D6EFD,
-                            ), // 🔥 beda warna biar menonjol
+                            backgroundColor: const Color(0xFF0D6EFD),
                             foregroundColor: Colors.white,
-                            padding: const EdgeInsets.symmetric(vertical: 14),
-                            elevation: 3,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                            ),
                           ),
                         ),
                       ),
                     ],
-                  )
+                  ),
                 ],
               ),
             ),
@@ -166,7 +148,6 @@ class RuangDetailPage extends StatelessWidget {
     );
   }
 
-  // ================= COMPONENT =================
   Widget infoItem(IconData icon, String title, String value) {
     return Row(
       children: [

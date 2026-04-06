@@ -4,7 +4,7 @@ import 'package:flutter_fathir/models/ruang_model.dart';
 
 class RuanganService {
   final String baseUrl =
-      'http://10.0.2.2:8000/api/ruangans'; // ganti sesuai IP / host Laravel
+      'http://127.0.0.1:8000/api/ruangans';
 
   Future<List<Ruangan>> getRuangans() async {
     final client = HttpClient();
