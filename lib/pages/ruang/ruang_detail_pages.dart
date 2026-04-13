@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_fathir/models/ruang_model.dart';
+import 'package:flutter_fathir/widget/custom_navbar.dart';
 import 'package:flutter_fathir/pages/booking/booking_page.dart';
 
 class RuangDetailPage extends StatelessWidget {
@@ -14,11 +15,8 @@ class RuangDetailPage extends StatelessWidget {
     return Scaffold(
       backgroundColor: const Color(0xFFF5F7FB),
 
-      appBar: AppBar(
-        title: const Text("Detail Ruangan"),
-        backgroundColor: const Color(0xFF3F51B5),
-        elevation: 0,
-      ),
+      // ================= NAVBAR TAMBAHAN =================
+      appBar: CustomNavbar(activePage: "/ruangan"),
 
       body: Column(
         children: [
@@ -69,7 +67,6 @@ class RuangDetailPage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Nama
                   Text(
                     ruangan.nama,
                     style: const TextStyle(
@@ -80,7 +77,6 @@ class RuangDetailPage extends StatelessWidget {
 
                   const SizedBox(height: 20),
 
-                  // ================= INFO CARD =================
                   Container(
                     padding: const EdgeInsets.all(15),
                     decoration: BoxDecoration(
@@ -102,7 +98,6 @@ class RuangDetailPage extends StatelessWidget {
 
                   const Spacer(),
 
-                  // ================= BUTTON =================
                   Row(
                     children: [
                       Expanded(
@@ -123,9 +118,8 @@ class RuangDetailPage extends StatelessWidget {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (_) => BookingPage(
-                                  ruangId: ruangan.id, // ✅ FIX
-                                ),
+                                builder: (_) =>
+                                    BookingPage(ruangId: ruangan.id),
                               ),
                             );
                           },

@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_fathir/models/booking_model.dart';
 import 'package:flutter_fathir/services/booking_service.dart';
 import 'package:flutter_fathir/services/auth_service.dart';
+
+import 'package:flutter_fathir/widget/custom_navbar.dart';
 import 'package:http/http.dart' as http;
 
 class BookingPage extends StatefulWidget {
@@ -195,10 +197,7 @@ class _BookingPageState extends State<BookingPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("Booking Ruangan"),
-        backgroundColor: const Color(0xFF3F51B5),
-      ),
+      appBar: CustomNavbar(activePage: "/booking"),
       body: isLoadingPage
           ? const Center(child: CircularProgressIndicator())
           : ruangans.isEmpty

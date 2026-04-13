@@ -15,7 +15,6 @@ class _LoginPageState extends State<LoginPage>
     with SingleTickerProviderStateMixin {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
-  final AuthService authService = AuthService();
 
   bool isLoading = false;
 
@@ -29,56 +28,62 @@ class _LoginPageState extends State<LoginPage>
 
     _controller = AnimationController(
       vsync: this,
-      duration: Duration(milliseconds: 700),
+      duration: const Duration(milliseconds: 700),
     );
 
     _fadeAnimation = Tween<double>(begin: 0, end: 1).animate(_controller);
 
     _slideAnimation = Tween<Offset>(
-      begin: Offset(0, 0.2),
+      begin: const Offset(0, 0.2),
       end: Offset.zero,
     ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
 
     _controller.forward();
   }
 
+  // ================= LOGIN FUNCTION =================
   void login() async {
     if (emailController.text.isEmpty || passwordController.text.isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text("Email & Password wajib diisi")));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Email & Password wajib diisi")),
+      );
       return;
     }
 
     setState(() => isLoading = true);
 
-    try {
-      await AuthService.login(emailController.text, passwordController.text);
+    final result = await AuthService.login(
+      emailController.text,
+      passwordController.text,
+    );
 
+    setState(() => isLoading = false);
+
+    if (result['status'] == true) {
+      // ✅ SUCCESS
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('Login berhasil!')));
+      ).showSnackBar(const SnackBar(content: Text("Login berhasil")));
 
-      // PINDAH KE HOME PAGE
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (_) => const HomePage()),
       );
-    } catch (e) {
+    } else {
+      // ❌ ERROR / ADMIN BLOCKED
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text("Login gagal")));
-    } finally {
-      setState(() => isLoading = false);
+      ).showSnackBar(SnackBar(content: Text(result['message'])));
     }
   }
 
+  // ================= INPUT STYLE =================
   InputDecoration inputStyle(String label) {
     return InputDecoration(
       labelText: label,
       filled: true,
       fillColor: Colors.white,
-      contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
       border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
     );
   }
@@ -91,13 +96,14 @@ class _LoginPageState extends State<LoginPage>
     super.dispose();
   }
 
+  // ================= UI =================
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
         width: double.infinity,
         height: double.infinity,
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           gradient: LinearGradient(
             colors: [Color(0xFF6FB1FC), Color(0xFF4364F7), Color(0xFF3F51B5)],
             begin: Alignment.topLeft,
@@ -111,7 +117,7 @@ class _LoginPageState extends State<LoginPage>
               position: _slideAnimation,
               child: Container(
                 width: 350,
-                padding: EdgeInsets.all(25),
+                padding: const EdgeInsets.all(25),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(16),
@@ -119,41 +125,46 @@ class _LoginPageState extends State<LoginPage>
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(
+                    const Text(
                       "Wilujeng Sumping",
                       style: TextStyle(
                         fontSize: 26,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-                    SizedBox(height: 8),
-                    Text("Sok Login Hela, Meh Bisa Asup"),
+                    const SizedBox(height: 8),
+                    const Text("Sok Login Hela, Meh Bisa Asup"),
 
-                    SizedBox(height: 25),
+                    const SizedBox(height: 25),
 
+                    // EMAIL
                     TextField(
                       controller: emailController,
                       decoration: inputStyle("Email"),
                     ),
 
-                    SizedBox(height: 15),
+                    const SizedBox(height: 15),
 
+                    // PASSWORD
                     TextField(
                       controller: passwordController,
                       obscureText: true,
                       decoration: inputStyle("Password"),
                     ),
 
-                    SizedBox(height: 20),
+                    const SizedBox(height: 20),
 
+                    // BUTTON / LOADING
                     isLoading
-                        ? CircularProgressIndicator()
+                        ? const CircularProgressIndicator()
                         : SizedBox(
                             width: double.infinity,
                             child: ElevatedButton(
                               onPressed: login,
                               style: ElevatedButton.styleFrom(
-                                padding: EdgeInsets.symmetric(vertical: 14),
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 14,
+                                ),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(20),
                                 ),
@@ -162,7 +173,7 @@ class _LoginPageState extends State<LoginPage>
                               ),
                               child: Ink(
                                 decoration: BoxDecoration(
-                                  gradient: LinearGradient(
+                                  gradient: const LinearGradient(
                                     colors: [
                                       Color(0xFF6FB1FC),
                                       Color(0xFF4364F7),
@@ -173,7 +184,7 @@ class _LoginPageState extends State<LoginPage>
                                 ),
                                 child: Container(
                                   alignment: Alignment.center,
-                                  child: Text(
+                                  child: const Text(
                                     "Login",
                                     style: TextStyle(
                                       fontSize: 20,

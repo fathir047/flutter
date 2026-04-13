@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_fathir/models/booking_model.dart';
-import 'package:flutter_fathir/services/booking_service.dart';
+import 'package:flutter_fathir/services/booking_history_service.dart';
+import 'package:flutter_fathir/widget/custom_navbar.dart';
 
 class BookingHistoryPage extends StatefulWidget {
   const BookingHistoryPage({super.key});
@@ -16,12 +17,12 @@ class _BookingHistoryPageState extends State<BookingHistoryPage> {
   @override
   void initState() {
     super.initState();
-    loadBooking();
+    loadHistory();
   }
 
-  Future<void> loadBooking() async {
+  Future<void> loadHistory() async {
     try {
-      final data = await BookingService.getMyBookings();
+      final data = await BookingHistoryService.getHistory();
 
       setState(() {
         bookings = data;
@@ -29,19 +30,23 @@ class _BookingHistoryPageState extends State<BookingHistoryPage> {
       });
     } catch (e) {
       setState(() => isLoading = false);
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Gagal load history booking")),
+      );
     }
   }
 
-  Color getStatusColor(String status) {
-    switch (status) {
-      case 'Pending':
+  Color statusColor(String status) {
+    switch (status.toLowerCase()) {
+      case 'pending':
         return Colors.grey;
-      case 'Diterima':
-        return Colors.blue;
-      case 'Ditolak':
-        return Colors.red;
-      case 'Selesai':
+      case 'diterima':
         return Colors.green;
+      case 'ditolak':
+        return Colors.red;
+      case 'selesai':
+        return Colors.blue;
       default:
         return Colors.orange;
     }
@@ -50,53 +55,53 @@ class _BookingHistoryPageState extends State<BookingHistoryPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("Riwayat Booking"),
-        backgroundColor: const Color(0xFF3F51B5),
-      ),
+      appBar: CustomNavbar(activePage: "/history"),
       body: isLoading
           ? const Center(child: CircularProgressIndicator())
           : bookings.isEmpty
-              ? const Center(child: Text("Belum ada booking"))
-              : ListView.builder(
-                  padding: const EdgeInsets.all(16),
-                  itemCount: bookings.length,
-                  itemBuilder: (context, index) {
-                    final b = bookings[index];
+          ? const Center(child: Text("Belum ada booking"))
+          : ListView.builder(
+              padding: const EdgeInsets.all(16),
+              itemCount: bookings.length,
+              itemBuilder: (context, i) {
+                final b = bookings[i];
 
-                    return Card(
-                      margin: const EdgeInsets.only(bottom: 12),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
+                return Card(
+                  margin: const EdgeInsets.only(bottom: 12),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: ListTile(
+                    leading: const Icon(Icons.meeting_room),
+                    title: Text(
+                      b.ruangan,
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    subtitle: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text("Tanggal: ${b.tanggal}"),
+                        Text("Jam: ${b.jamMulai} - ${b.jamSelesai}"),
+                      ],
+                    ),
+                    trailing: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 6,
                       ),
-                      child: ListTile(
-                        title: Text(
-                          b.ruangan,
-                          style: const TextStyle(fontWeight: FontWeight.bold),
-                        ),
-                        subtitle: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text("Tanggal: ${b.tanggal}"),
-                            Text("Jam: ${b.jamMulai} - ${b.jamSelesai}"),
-                          ],
-                        ),
-                        trailing: Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 10, vertical: 5),
-                          decoration: BoxDecoration(
-                            color: getStatusColor(b.status),
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                          child: Text(
-                            b.status,
-                            style: const TextStyle(color: Colors.white),
-                          ),
-                        ),
+                      decoration: BoxDecoration(
+                        color: statusColor(b.status),
+                        borderRadius: BorderRadius.circular(20),
                       ),
-                    );
-                  },
-                ),
+                      child: Text(
+                        b.status,
+                        style: const TextStyle(color: Colors.white),
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
     );
   }
 }

@@ -9,11 +9,24 @@ class CustomNavbar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     return AppBar(
       backgroundColor: const Color(0xFF3F51B5),
+
+      // ================= BACK BUTTON =================
+      leading: Navigator.canPop(context)
+          ? IconButton(
+              icon: const Icon(Icons.arrow_back),
+              onPressed: () {
+                Navigator.pop(context);
+              },
+            )
+          : null,
+
       title: const Text("RUANGIN"),
+
       actions: [
         navButton(context, "Home", "/home"),
         navButton(context, "Ruangan", "/ruangan"),
-        //navButton(context, "Booking", "/booking"),
+        navButton(context, "Booking", "/booking"),
+        navButton(context, "History", "/history"),
       ],
     );
   }
